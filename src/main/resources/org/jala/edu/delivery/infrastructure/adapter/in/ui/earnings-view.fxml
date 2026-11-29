@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="TOP_CENTER"
+      spacing="14.0"
+      minHeight="580.0"
+      prefHeight="660.0"
+      xmlns="http://javafx.com/javafx/25"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.jala.edu.delivery.infrastructure.adapter.in.ui.EarningsController">
+
+    <padding>
+        <Insets top="16.0" right="24.0" bottom="16.0" left="24.0"/>
+    </padding>
+
+    <VBox alignment="CENTER_LEFT"
+          spacing="10.0"
+          maxWidth="920.0"
+          VBox.vgrow="ALWAYS"
+          style="-fx-background-color: #FFFFFF; -fx-background-radius: 12; -fx-border-radius: 12; -fx-border-color: #E2E8F0; -fx-border-width: 1; -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.08), 16, 0, 0, 4);">
+
+        <padding>
+            <Insets top="16.0" right="24.0" bottom="16.0" left="24.0"/>
+        </padding>
+
+        <HBox spacing="24.0" alignment="CENTER_LEFT">
+            <Label text="Tablero e Historial de Comisiones"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+
+            <VBox spacing="2.0">
+                <Label text="SALDO TOTAL ACUMULADO (PAGADO)"
+                       style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #64748B;"/>
+                <Label fx:id="lblTotalEarnings"
+                       text="\$ 0,00"
+                       style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #16A34A;"/>
+            </VBox>
+
+            <HBox alignment="CENTER_LEFT"
+                  spacing="8.0"
+                  style="-fx-background-color: #F8FAFC; -fx-background-radius: 8; -fx-padding: 8 14;">
+                <Label text="Entregas finalizadas:"
+                       style="-fx-font-size: 13px; -fx-text-fill: #334155;"/>
+                <Label fx:id="lblDeliveriesCount"
+                       text="0"
+                       style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+            </HBox>
+        </HBox>
+
+        <Separator/>
+
+        <VBox spacing="10.0">
+            <HBox spacing="14.0" alignment="BOTTOM_LEFT">
+                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                    <Label text="Seleccionar Repartidor"
+                           minWidth="-Infinity"
+                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #334155;"/>
+                    <ComboBox fx:id="cmbCourierSelector"
+                              promptText="Seleccione un repartidor..."
+                              onAction="#onCourierSelected"
+                              minWidth="220.0"
+                              prefWidth="340.0"
+                              maxWidth="1.7976931348623157E308"/>
+                </VBox>
+
+                <VBox spacing="4.0" minWidth="-Infinity">
+                    <Label text="Fecha de Inicio (Desde)"
+                           minWidth="-Infinity"
+                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #334155;"/>
+                    <DatePicker fx:id="dpStartDate"
+                                promptText="dd/mm/aaaa"
+                                minWidth="165.0"
+                                prefWidth="175.0"/>
+                </VBox>
+
+                <VBox spacing="4.0" minWidth="-Infinity">
+                    <Label text="Fecha de Fin (Hasta)"
+                           minWidth="-Infinity"
+                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #334155;"/>
+                    <DatePicker fx:id="dpEndDate"
+                                promptText="dd/mm/aaaa"
+                                minWidth="165.0"
+                                prefWidth="175.0"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                <Button fx:id="btnApplyFilter"
+                        text="Aplicar Filtro"
+                        onAction="#onApplyFilter"
+                        minWidth="-Infinity"
+                        style="-fx-background-color: #2563EB; -fx-text-fill: #FFFFFF; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 8 16; -fx-cursor: hand;"/>
+
+                <Button fx:id="btnClearFilter"
+                        text="Restablecer Filtro"
+                        onAction="#onClearFilter"
+                        minWidth="-Infinity"
+                        style="-fx-background-color: #E2E8F0; -fx-text-fill: #1E293B; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 8 16; -fx-cursor: hand;"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <ProgressIndicator fx:id="progressDownloadPdf"
+                                   prefWidth="24.0"
+                                   prefHeight="24.0"
+                                   minWidth="24.0"
+                                   minHeight="24.0"
+                                   maxWidth="24.0"
+                                   maxHeight="24.0"
+                                   visible="false"
+                                   managed="false"/>
+
+                <Button fx:id="btnDownloadPdf"
+                        text="Descargar PDF"
+                        onAction="#onDownloadPdf"
+                        minWidth="-Infinity"
+                        style="-fx-background-color: #16A34A; -fx-text-fill: #FFFFFF; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 8 18; -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+
+        <Label fx:id="lblErrorMessage"
+               wrapText="true"
+               visible="false"
+               managed="false"
+               text=""
+               style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #DC2626;"/>
+
+        <TableView fx:id="tblCommissionHistory" minHeight="145.0" prefHeight="180.0" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colOrderId" text="ID Pedido" prefWidth="140.0"/>
+                <TableColumn fx:id="colDeliveredAt" text="Fecha y Hora Entrega" prefWidth="210.0"/>
+                <TableColumn fx:id="colCommissionAmount" text="Monto Comisión" prefWidth="180.0"/>
+                <TableColumn fx:id="colPaymentStatus" text="Estado de Pago" prefWidth="170.0"/>
+            </columns>
+        </TableView>
+
+        <VBox fx:id="vboxBreakdownPanel"
+              spacing="10.0"
+              style="-fx-background-color: #F8FAFC; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #CBD5E1; -fx-border-width: 1; -fx-padding: 12 16;">
+
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <Label text="Desglose de Ganancia de la Entrega"
+                       style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+                <Label fx:id="lblBreakdownOrderId"
+                       text="Pedido: -"
+                       style="-fx-background-color: #E2E8F0; -fx-text-fill: #1E293B; -fx-font-size: 12px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 3 10;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Ganancia final:"
+                       style="-fx-font-size: 13px; -fx-text-fill: #475569;"/>
+                <Label fx:id="lblBreakdownTotal"
+                       text="\$ 0,00"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+            </HBox>
+
+            <HBox spacing="12.0" alignment="CENTER_LEFT">
+                <VBox spacing="4.0"
+                      HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #BFDBFE; -fx-border-width: 1; -fx-padding: 8 12;">
+                    <HBox alignment="CENTER_LEFT" spacing="6.0">
+                        <Region prefWidth="10.0" prefHeight="10.0" minWidth="10.0" minHeight="10.0"
+                                style="-fx-background-color: #2563EB; -fx-background-radius: 3;"/>
+                        <Label text="Tarifa base"
+                               style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1E40AF;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblBaseFarePercentage"
+                               text="0%"
+                               style="-fx-background-color: #DBEAFE; -fx-text-fill: #1D4ED8; -fx-font-size: 11px; -fx-font-weight: bold; -fx-background-radius: 4; -fx-padding: 2 6;"/>
+                    </HBox>
+                    <Label fx:id="lblBaseFareAmount"
+                           text="\$ 0,00"
+                           style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+                </VBox>
+
+                <VBox spacing="4.0"
+                      HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #BBF7D0; -fx-border-width: 1; -fx-padding: 8 12;">
+                    <HBox alignment="CENTER_LEFT" spacing="6.0">
+                        <Region prefWidth="10.0" prefHeight="10.0" minWidth="10.0" minHeight="10.0"
+                                style="-fx-background-color: #16A34A; -fx-background-radius: 3;"/>
+                        <Label text="Propinas"
+                               style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #166534;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblTipsPercentage"
+                               text="0%"
+                               style="-fx-background-color: #DCFCE7; -fx-text-fill: #15803D; -fx-font-size: 11px; -fx-font-weight: bold; -fx-background-radius: 4; -fx-padding: 2 6;"/>
+                    </HBox>
+                    <Label fx:id="lblTipsAmount"
+                           text="\$ 0,00"
+                           style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+                </VBox>
+
+                <VBox spacing="4.0"
+                      HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: #FFFFFF; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #FDE68A; -fx-border-width: 1; -fx-padding: 8 12;">
+                    <HBox alignment="CENTER_LEFT" spacing="6.0">
+                        <Region prefWidth="10.0" prefHeight="10.0" minWidth="10.0" minHeight="10.0"
+                                style="-fx-background-color: #D97706; -fx-background-radius: 3;"/>
+                        <Label text="Bono de asistencia"
+                               style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #92400E;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblAttendanceBonusPercentage"
+                               text="0%"
+                               style="-fx-background-color: #FEF3C7; -fx-text-fill: #B45309; -fx-font-size: 11px; -fx-font-weight: bold; -fx-background-radius: 4; -fx-padding: 2 6;"/>
+                    </HBox>
+                    <Label fx:id="lblAttendanceBonusAmount"
+                           text="\$ 0,00"
+                           style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+                </VBox>
+            </HBox>
+
+            <VBox spacing="4.0">
+                <HBox fx:id="hboxPercentageBar"
+                      minHeight="18.0"
+                      prefHeight="18.0"
+                      maxHeight="18.0"
+                      prefWidth="780.0"
+                      style="-fx-background-color: #E2E8F0; -fx-background-radius: 9; -fx-overflow: hidden;">
+                    <Region fx:id="barBaseFareSegment"
+                            prefHeight="18.0"
+                            style="-fx-background-color: #2563EB; -fx-background-radius: 9 0 0 9;"/>
+                    <Region fx:id="barTipsSegment"
+                            prefHeight="18.0"
+                            style="-fx-background-color: #16A34A;"/>
+                    <Region fx:id="barAttendanceBonusSegment"
+                            prefHeight="18.0"
+                            style="-fx-background-color: #D97706; -fx-background-radius: 0 9 9 0;"/>
+                </HBox>
+                <Label fx:id="lblPercentageBarSummary"
+                       wrapText="true"
+                       text="Selecciona una entrega completada para visualizar la barra de distribución porcentual (100%)."
+                       style="-fx-font-size: 11px; -fx-text-fill: #475569;"/>
+            </VBox>
+        </VBox>
+
+        <Label fx:id="lblStatusMessage"
+               wrapText="true"
+               text="Aún no tienes comisiones registradas en tu historial"
+               style="-fx-font-size: 12px; -fx-text-fill: #64748B; -fx-font-style: italic;"/>
+    </VBox>
+
+</VBox>

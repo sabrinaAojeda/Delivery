@@ -1,0 +1,73 @@
+# CI/CD del delivery-module: lint -> unit tests/coverage -> build -> publish
+image: maven:3.9-eclipse-temurin-25
+
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH'
+
+stages:
+  - lint
+  - test
+  - build
+  - publish
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+  MAVEN_CLI_OPTS: "-B -ntp"
+
+cache:
+  key:
+    files:
+      - pom.xml
+  paths:
+    - .m2/repository
+
+before_script:
+  - 'test -n "$CORE_MODULE_PROJECT_ID" || { echo "Configure CORE_MODULE_PROJECT_ID with the numeric core-module project ID in GitLab CI/CD variables."; exit 1; }'
+
+lint:
+  stage: lint
+  script:
+    - ./mvnw $MAVEN_CLI_OPTS -s ci/settings.xml validate
+  artifacts:
+    when: on_failure
+    paths:
+      - target/checkstyle-result.xml
+    expire_in: 1 week
+
+unit-tests:
+  stage: test
+  script:
+    - ./mvnw $MAVEN_CLI_OPTS -s ci/settings.xml -Dcheckstyle.skip test jacoco:check@check
+    - |
+      awk -F, 'NR>1 {missed+=$8; covered+=$9} END {printf "Total coverage: %.1f%%\n", 100*covered/(missed+covered)}' target/site/jacoco/jacoco.csv
+  coverage: '/Total coverage: (\d+\.\d+)%/'
+  artifacts:
+    when: always
+    reports:
+      junit: target/surefire-reports/TEST-*.xml
+      coverage_report:
+        coverage_format: jacoco
+        path: target/site/jacoco/jacoco.xml
+    paths:
+      - target/site/jacoco/
+    expire_in: 1 week
+
+build:
+  stage: build
+  script:
+    - ./mvnw $MAVEN_CLI_OPTS -s ci/settings.xml -DskipTests -Dcheckstyle.skip -Djacoco.skip=true package
+  artifacts:
+    paths:
+      - target/*.jar
+    expire_in: 1 week
+
+publish:
+  stage: publish
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  script:
+    - ./mvnw $MAVEN_CLI_OPTS -s ci/settings.xml -DskipTests -Dcheckstyle.skip -Djacoco.skip=true deploy

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+  fx:controller="org.jala.edu.delivery.infrastructure.adapter.in.ui.DeliveryMainController"
+  spacing="15">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <Label text="Panel del Repartidor" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-padding: 10; -fx-background-color: #F5F5F5; -fx-border-color: #E0E0E0; -fx-border-radius: 5;">
+        <VBox spacing="5">
+            <Label fx:id="lblActiveOrder" text="No tienes viajes activos." style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+            <Label fx:id="lblActiveAddress" text="" style="-fx-font-size: 13px; -fx-text-fill: #2196F3; -fx-font-weight: bold;"/>
+
+            <HBox spacing="10">
+                <Button fx:id="btnAcceptOrder" text="Ir a Aceptar Pedido" onAction="#onGoToAcceptOrder"
+                  style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+                <Button fx:id="btnMarkPickedUp" text="Marcar como Retirado" onAction="#onMarkAsPickedUp"
+                  style="-fx-background-color: #FF9800; -fx-text-fill: white;"/>
+
+                <!-- CAMPO DE C\u00d3DIGO AQU\u00cd -->
+                <TextField fx:id="txtConfirmationCode" promptText="C\u00f3digo Cliente" prefWidth="120" disable="true"/>
+
+                <Button fx:id="btnMarkDelivered" text="Marcar como Entregado" onAction="#onMarkAsDelivered"
+                  style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+            </HBox>
+        </VBox>
+    </HBox>
+</VBox>

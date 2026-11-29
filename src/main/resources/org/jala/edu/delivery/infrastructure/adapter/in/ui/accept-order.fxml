@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.collections.FXCollections?> <!-- IMPORT FALTANTE -->
+<?import java.lang.String?> <!-- IMPORT FALTANTE -->
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+  fx:controller="org.jala.edu.delivery.infrastructure.adapter.in.ui.AcceptOrderController"
+  spacing="15">
+  <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+  <HBox spacing="15" alignment="CENTER_LEFT">
+    <Button text="&lt;- Volver" onAction="#onGoBack" style="-fx-background-color: #9E9E9E; -fx-text-fill: white;"/>
+    <Label text="Aceptar Pedido en Cola" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+  </HBox>
+
+  <Label text="Estos son los pedidos disponibles para tu zona:" style="-fx-text-fill: #555;"/>
+
+  <TableView fx:id="ordersTable" VBox.vgrow="ALWAYS" prefHeight="250">
+    <columns>
+      <TableColumn fx:id="orderIdCol" text="Nro. Orden" prefWidth="100"/>
+      <TableColumn fx:id="merchantAddressCol" text="Dir. Retiro" prefWidth="200"/>
+      <TableColumn fx:id="customerAddressCol" text="Dir. Entrega" prefWidth="200"/>
+      <TableColumn fx:id="statusCol" text="Estado" prefWidth="100"/>
+    </columns>
+  </TableView>
+
+  <HBox spacing="15" alignment="CENTER_LEFT">
+    <ComboBox fx:id="rejectReasonComboBox" promptText="Motivo de rechazo..." prefWidth="200">
+      <items>
+        <FXCollections fx:factory="observableArrayList">
+          <String fx:value="Muy lejos"/>
+          <String fx:value="Problema con el vehiculo"/>
+          <String fx:value="Falta de tiempo"/>
+        </FXCollections>
+      </items>
+    </ComboBox>
+    <Button text="Rechazar Pedido" onAction="#onRejectOrder" style="-fx-background-color: #F44336; -fx-text-fill: white;"/>
+    <Button text="Aceptar Pedido" onAction="#onAcceptOrder" style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+  </HBox>
+</VBox>

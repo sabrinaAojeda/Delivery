@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="16" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.jala.edu.delivery.infrastructure.adapter.in.ui.ListCouriersController">
+    <padding>
+        <Insets top="24" right="24" bottom="24" left="24"/>
+    </padding>
+
+    <Label text="Listado de Repartidores" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+    <TableView fx:id="couriersTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colName" text="Nombre" prefWidth="250"/>
+            <TableColumn fx:id="colVehicle" text="Vehículo" prefWidth="120"/>
+            <TableColumn fx:id="colPlate" text="Patente" prefWidth="120"/>
+            <TableColumn fx:id="colStatus" text="Estado" prefWidth="120"/>
+            <TableColumn fx:id="colActions" text="Acciones" prefWidth="170"/>
+        </columns>
+    </TableView>
+</VBox>
